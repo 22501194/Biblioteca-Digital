@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatório da Biblioteca</title>
     <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+
+    <script src="{% static 'acervo/relatorio.js' %}" defer></script>
 </head>
+
 <body>
 
 <header>
@@ -16,6 +19,10 @@
 
 <main>
     <h2>Resumo geral</h2>
+<button type="button" id="imprimir-relatorio" class="botao">
+    Imprimir relatório
+</button>
+
 
     <div class="livro">
         <h3>Livros cadastrados</h3>
