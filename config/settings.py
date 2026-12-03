@@ -14,7 +14,7 @@ SECRET_KEY = 'django-insecure-8^tl5-&()1(di-l)(8r%_46tsfg5)36*_a!$j=#yvnfn9#i#=i
 
 DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'alicesa.pythonanywhere.com']
 
 
 # Aplicativos instalados
