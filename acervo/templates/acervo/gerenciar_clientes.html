@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Clientes</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Gerenciar Clientes</h1>
+    <p>Consulte e organize os clientes cadastrados</p>
+</header>
+
+<main>
+    <h2>Clientes cadastrados</h2>
+
+    <a href="{% url 'cadastrar_cliente' %}" class="botao-escuro">
+        Cadastrar novo cliente
+    </a>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente.nome }}</td>
+                    <td>{{ cliente.cpf }}</td>
+                    <td>{{ cliente.telefone }}</td>
+                    <td>{{ cliente.email }}</td>
+                <td>
+    <a href="{% url 'editar_cliente' cliente.id %}" class="botao">
+        Editar
+    </a>
+
+    <a href="{% url 'excluir_cliente' cliente.id %}" class="botao-escuro">
+        Excluir
+    </a>
+</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Nenhum cliente cadastrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'listar_clientes' %}" class="botao-escuro">
+        Voltar para os clientes
+    </a>
+</main>
+
+</body>
+</html>

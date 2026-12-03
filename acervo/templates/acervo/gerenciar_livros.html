@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Livros</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Gerenciar Livros</h1>
+        <p>Consulte e organize os livros cadastrados</p>
+    </header>
+
+    <main>
+        <h2>Livros do Acervo</h2>
+
+        <a href="{% url 'cadastrar_livro' %}" class="botao-escuro">
+            Cadastrar novo livro
+        </a>
+
+        <form method="GET">
+            <input
+                type="text"
+                name="q"
+                placeholder="Pesquisar por título, autor ou categoria"
+                value="{{ termo }}"
+            >
+            <button type="submit">Pesquisar</button>
+        </form>
+
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Livro</th>
+                        <th>Autor</th>
+                        <th>Categoria</th>
+                        <th>Quantidade total</th>
+                        <th>Disponíveis</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for livro in livros %}
+                    <tr>
+                        <td>{{ livro.nome_livro }}</td>
+                        <td>{{ livro.autor }}</td>
+                        <td>{{ livro.categoria }}</td>
+                        <td>{{ livro.quantidade_total }}</td>
+                        <td>{{ livro.quantidade_disponivel }}</td>
+
+                        <td>
+                            <a href="{% url 'editar_livro' livro.id %}" class="botao">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'excluir_livro' livro.id %}" class="botao-escuro">
+                                Excluir
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">Nenhum livro encontrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="paginacao">
+            {% if livros.has_previous %}
+                <a href="?page={{ livros.previous_page_number }}&q={{ termo|urlencode }}" class="botao">Anterior</a>
+            {% endif %}
+
+            <span>Página {{ livros.number }} de {{ livros.paginator.num_pages }}</span>
+
+            {% if livros.has_next %}
+                <a href="?page={{ livros.next_page_number }}&q={{ termo|urlencode }}" class="botao">Próxima</a>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'listar_livros' %}" class="botao-escuro">
+            Voltar para a biblioteca
+        </a>
+    </main>
+
+</body>
+</html>

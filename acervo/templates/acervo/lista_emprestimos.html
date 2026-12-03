@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Empréstimos</h1>
+    <p>Consulte os empréstimos da biblioteca</p>
+</header>
+
+<main>
+    <h2>Empréstimos cadastrados</h2>
+
+    <a href="{% url 'cadastrar_emprestimo' %}" class="botao">
+    Cadastrar novo empréstimo
+</a>
+    <a href="{% url 'listar_livros' %}" class="botao">
+    Voltar para os livros
+</a>
+
+    {% for emprestimo in emprestimos %}
+        <div class="livro">
+            <h3>{{ emprestimo.livro }}</h3>
+            <p>Cliente: {{ emprestimo.cliente }}</p>
+            <p>Data do empréstimo: {{ emprestimo.data_emprestimo }}</p>
+            <p>Devolução prevista: {{ emprestimo.data_prevista }}</p>
+            <p>Data da devolução: {{ emprestimo.data_devolucao|default:"Ainda não devolvido" }}</p>
+            <p>Situação: {{ emprestimo.situacao }}</p>
+           
+           
+            {% if emprestimo.situacao == 'Emprestado' %}
+                <a href="{% url 'devolver_emprestimo' emprestimo.id %}" class="botao">
+                    Registrar devolução
+                </a>
+            {% endif %} 
+        </div>
+    {% empty %}
+        <p>Nenhum empréstimo cadastrado.</p>
+    {% endfor %}
+
+    <a href="{% url 'listar_livros' %}" class="botao">Voltar para os livros</a>
+</main>
+
+</body>
+</html>

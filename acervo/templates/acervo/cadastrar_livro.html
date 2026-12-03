@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Livro</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Cadastrar Livro</h1>
+        <p>Adicione um novo livro ao acervo</p>
+    </header>
+
+    <main>
+        <form method="POST" class="form-cadastro">
+            {% csrf_token %}
+
+            {{ formulario.as_p }}
+
+            <button type="submit" class="botao">Salvar livro</button>
+        </form>
+
+        <a href="{% url 'listar_livros' %}" class="botao voltar">
+    Voltar para a biblioteca
+</a>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devolver Livro</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Devolver Livro</h1>
+    <p>Confirme a devolução do exemplar</p>
+</header>
+
+<main>
+    <div class="livro">
+        <h3>{{ emprestimo.livro }}</h3>
+        <p>Cliente: {{ emprestimo.cliente }}</p>
+        <p>Data do empréstimo: {{ emprestimo.data_emprestimo }}</p>
+        <p>Situação: {{ emprestimo.situacao }}</p>
+    </div>
+
+    <form method="POST" class="form-cadastro">
+        {% csrf_token %}
+        <p>Deseja confirmar a devolução deste livro?</p>
+        <button type="submit" class="botao">Confirmar devolução</button>
+    </form>
+
+    <a href="{% url 'listar_emprestimos' %}" class="botao">
+        Cancelar
+    </a>
+</main>
+
+</body>
+</html>

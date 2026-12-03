@@ -1,0 +1,249 @@
+
+/* Configurações gerais da página */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f0e8;
+    color: #34445a;
+}
+
+/* Cabeçalho da biblioteca */
+header {
+    background-color: #8faecc;
+    color: #233b5d;
+    padding: 30px;
+    text-align: center;
+}
+
+header p {
+    color: #405d7c;
+}
+
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #233b5d;
+}
+
+/* Campo de pesquisa */
+form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 30px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    background-color: #233b5d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #36577f;
+}
+
+/* Cartões dos livros */
+.livro {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.livro h3 {
+    color: #233b5d;
+    margin-top: 0;
+}
+
+.livro p {
+    margin-bottom: 5px;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 600px) {
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+
+/* Botões das páginas */
+.botao {
+    display: inline-block;
+    background-color: #8faecc;
+    color: #233b5d;
+    text-decoration: none;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.botao:hover {
+    background-color: #789cbe;
+}
+
+
+/* Organização do formulário de cadastro */
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0 25px;
+    max-width: 500px;
+}
+
+.form-cadastro p {
+    width: 100%;
+    margin: 0;
+}
+
+.form-cadastro input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.form-cadastro .botao {
+    margin-top: 5px;
+}
+
+/* Área da tabela de livros */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+/* Organização da tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cabeçalho da tabela */
+th {
+    background-color: #8faecc;
+    color: #233b5d;
+    padding: 15px;
+    text-align: left;
+}
+
+/* Informações dos livros */
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+/* Cores alternadas das linhas da tabela */
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #e8f0f8;
+}
+
+/* Cor dos textos da tabela */
+td {
+    color: #34445a;
+}
+
+/* Efeito ao passar o mouse */
+tbody tr:hover {
+    background-color: #dce8f3;
+}
+
+
+/* Botões em azul mais escuro */
+.botao-escuro {
+    display: inline-block;
+    background-color: #233b5d;
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.botao-escuro:hover {
+    background-color: #36577f;
+}
+
+
+/* Paginação da lista de livros */
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.paginacao .botao {
+    margin-top: 0;
+    padding: 8px 14px;
+}
+
+/* Tabela de gerenciamento mais compacta */
+.tabela-container table {
+    table-layout: fixed;
+}
+
+.tabela-container th,
+.tabela-container td {
+    padding: 10px 8px;
+    font-size: 14px;
+    overflow-wrap: break-word;
+}
+
+.tabela-container th:last-child,
+.tabela-container td:last-child {
+    width: 150px;
+    white-space: nowrap;
+}
+
+.tabela-container td .botao,
+.tabela-container td .botao-escuro {
+    padding: 7px 9px;
+    margin: 2px 0;
+    font-size: 12px;
+}

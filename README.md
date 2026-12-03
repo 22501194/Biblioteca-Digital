@@ -1,53 +1,88 @@
 # Biblioteca Digital
 
-Sistema web desenvolvido com Python e Django para auxiliar no gerenciamento de uma biblioteca.
-
 ## Sobre o projeto
 
-A Biblioteca Digital tem como objetivo facilitar o gerenciamento de livros, clientes e empréstimos, permitindo controlar a disponibilidade dos livros e consultar as informações do acervo.
+A Biblioteca Digital é um sistema web desenvolvido em Django e Python para auxiliar no gerenciamento de uma biblioteca. O sistema permite organizar livros, cadastrar clientes, controlar empréstimos e devoluções e acompanhar a disponibilidade do acervo.
 
 ## Funcionalidades
 
-### Funcionário
-- Cadastrar livros
-- Editar livros
-- Excluir livros
-- Cadastrar clientes
-- Editar clientes
-- Registrar empréstimos
-- Registrar devoluções
-- Gerar relatório de empréstimos
+- Cadastro, edição, exclusão e consulta de livros.
+- Pesquisa de livros por título ou autor.
+- Cadastro e gerenciamento de clientes.
+- Registro de empréstimos e devoluções.
+- Controle automático da quantidade de exemplares disponíveis.
+- Relatório geral da biblioteca.
+- Pesquisa de livros na API externa Open Library.
+- API REST própria para operações com livros.
 
-### Cliente
-- Pesquisar livros
-- Consultar informações dos livros
-- Verificar a disponibilidade dos livros
-
-## Tecnologias
+## Tecnologias utilizadas
 
 - Python
 - Django
+- Django REST Framework
+- SQLite
 - HTML
 - CSS
-- JavaScript
-- SQLite
+- Open Library API
+- Requests
+
+## Como executar o projeto
+
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/22501194/Biblioteca-Digital.git
+   ```
+
+2. Entre na pasta do projeto:
+
+   ```bash
+   cd Biblioteca-Digital
+   ```
+
+3. Crie e ative um ambiente virtual.
+
+4. Instale as dependências:
+
+   ```bash
+   py -m pip install -r requirements.txt
+   ```
+
+5. Execute as migrações:
+
+   ```bash
+   py manage.py migrate
+   ```
+
+6. Inicie o servidor:
+
+   ```bash
+   py manage.py runserver
+   ```
+
+7. Acesse o sistema pelo navegador em `http://127.0.0.1:8000/`.
+
+## API REST
+
+A aplicação possui uma API REST para gerenciamento de livros.
+
+| Método | Rota | Função |
+|---|---|---|
+| GET | `/api/livros/` | Listar livros |
+| GET | `/api/livros/<id>/` | Consultar um livro |
+| POST | `/api/cadastrar-livro/` | Cadastrar livro |
+| PUT | `/api/livros/<id>/` | Atualizar livro |
+| PATCH | `/api/livros/<id>/` | Atualizar parcialmente |
+| DELETE | `/api/livros/<id>/` | Excluir livro |
 
 ## API externa
 
-O projeto utiliza a Open Library API como fonte externa para consulta de informações bibliográficas de livros.
+O projeto utiliza a Open Library API para pesquisar livros por título e apresentar informações como nome, autor e ano de publicação. Os resultados podem ser utilizados para preencher o cadastro de livros.
 
-## Documentação
+## Desenvolvedor
 
-A documentação da Fase 1 está organizada na pasta [`docs`](docs/).
+Projeto acadêmico individual desenvolvido como atividade da disciplina de Desenvolvimento Web.
 
-- [Documento de Visão](docs/visao/)
-- [Casos de Uso](docs/casos-de-uso/)
-- [Arquitetura](docs/arquitetura/)
-- [Banco de Dados](docs/banco-de-dados/)
-- [Contrato e Integração da API](docs/api/)
-- [Protótipos e Identidade Visual](docs/prototipos/)
-- [Planejamento](docs/planejamento/)
+## Status do projeto
 
-## Status
-
-Fase 1 — Documentação e Arquitetura
+Em desenvolvimento.

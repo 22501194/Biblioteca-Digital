@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes da Biblioteca</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Clientes da Biblioteca</h1>
+    <p>Consulte os clientes cadastrados</p>
+</header>
+
+<main>
+    <h2>Clientes cadastrados</h2>
+
+  <a href="{% url 'cadastrar_cliente' %}" class="botao-escuro">
+    Cadastrar novo cliente
+</a>
+
+<a href="{% url 'gerenciar_clientes' %}" class="botao-escuro">
+    Gerenciar Clientes
+</a>
+
+    {% for cliente in clientes %}
+        <div class="livro">
+            <h3>{{ cliente.nome }}</h3>
+            <p>CPF: {{ cliente.cpf }}</p>
+            <p>Telefone: {{ cliente.telefone }}</p>
+            <p>E-mail: {{ cliente.email }}</p>
+        </div>
+    {% empty %}
+        <p>Nenhum cliente cadastrado.</p>
+    {% endfor %}
+
+    <a href="{% url 'listar_livros' %}" class="botao voltar">
+        Voltar para a biblioteca
+    </a>
+</main>
+
+</body>
+</html>

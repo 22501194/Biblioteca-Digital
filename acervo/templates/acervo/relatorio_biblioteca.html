@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório da Biblioteca</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Relatório da Biblioteca</h1>
+    <p>Visão geral do acervo e dos empréstimos</p>
+</header>
+
+<main>
+    <h2>Resumo geral</h2>
+
+    <div class="livro">
+        <h3>Livros cadastrados</h3>
+        <p>{{ total_livros }}</p>
+    </div>
+
+    <div class="livro">
+        <h3>Total de exemplares</h3>
+        <p>{{ total_exemplares }}</p>
+    </div>
+
+    <div class="livro">
+        <h3>Exemplares disponíveis</h3>
+        <p>{{ exemplares_disponiveis }}</p>
+    </div>
+
+    <div class="livro">
+        <h3>Clientes cadastrados</h3>
+        <p>{{ total_clientes }}</p>
+    </div>
+
+    <div class="livro">
+        <h3>Empréstimos ativos</h3>
+        <p>{{ emprestimos_ativos }}</p>
+    </div>
+
+    <div class="livro">
+        <h3>Empréstimos devolvidos</h3>
+        <p>{{ emprestimos_devolvidos }}</p>
+    </div>
+
+    <a href="{% url 'listar_livros' %}" class="botao">
+        Voltar para os livros
+    </a>
+</main>
+
+</body>
+</html>

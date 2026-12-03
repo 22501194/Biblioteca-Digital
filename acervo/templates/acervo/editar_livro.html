@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Livro</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Editar Livro</h1>
+        <p>Atualize as informações do livro</p>
+    </header>
+
+    <main>
+        <h2>{{ livro.nome_livro }}</h2>
+
+        <form method="POST" class="form-cadastro">
+            {% csrf_token %}
+
+            {{ formulario.as_p }}
+
+            <button type="submit" class="botao">
+                Salvar alterações
+            </button>
+        </form>
+
+        <a href="{% url 'gerenciar_livros' %}" class="botao voltar">
+            Voltar para o gerenciamento
+        </a>
+    </main>
+
+</body>
+</html>

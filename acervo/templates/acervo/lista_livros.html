@@ -1,0 +1,77 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Biblioteca Digital</h1>
+        <p>Explore nosso catálogo de livros</p>
+    </header>
+
+    <main>
+        <h2>Livros cadastrados</h2>
+
+    <a href="{% url 'gerenciar_livros' %}" class="botao">
+    Gerenciar Livros
+
+</a>
+<a href="{% url 'pesquisar_open_library' %}" class="botao">
+    Pesquisar na Open Library
+</a>
+
+        <a href="{% url 'cadastrar_livro' %}">
+    <button type="button">Cadastrar novo livro</button>
+</a>
+<a href="{% url 'listar_emprestimos' %}" class="botao">
+    Empréstimos
+</a>
+
+<a href="{% url 'relatorio_biblioteca' %}" class="botao">
+    Relatórios
+</a>
+
+
+        <form method="GET">
+            <input
+                type="text"
+                name="q"
+                placeholder="Pesquisar por título ou autor"
+                value="{{ termo }}"
+            >
+            <button type="submit">Pesquisar</button>
+        </form>
+
+        {% for livro in livros %}
+            <div class="livro">
+                <h3>{{ livro.nome_livro }}</h3>
+                <p>Autor: {{ livro.autor }}</p>
+                <p>Categoria: {{ livro.categoria }}</p>
+                <p>Disponíveis: {{ livro.quantidade_disponivel }}</p>
+            </div>
+        {% empty %}
+            <p>Nenhum livro encontrado.</p>
+        {% endfor %}
+
+<div class="paginacao">
+    {% if livros.has_previous %}
+        <a href="?page={{ livros.previous_page_number }}&q={{ termo|urlencode }}" class="botao">Anterior</a>
+    {% endif %}
+
+    <span>Página {{ livros.number }} de {{ livros.paginator.num_pages }}</span>
+
+    {% if livros.has_next %}
+        <a href="?page={{ livros.next_page_number }}&q={{ termo|urlencode }}" class="botao">Próxima</a>
+    {% endif %}
+</div>
+
+    </main>
+
+</body>
+</html>

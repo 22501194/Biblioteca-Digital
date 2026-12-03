@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Cliente</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Excluir Cliente</h1>
+    <p>Confirme a exclusão do cliente</p>
+</header>
+
+<main>
+    <h2>Tem certeza que deseja excluir este cliente?</h2>
+
+    <p>{{ cliente.nome }} - {{ cliente.cpf }}</p>
+
+    <form method="POST" class="form-cadastro">
+        {% csrf_token %}
+        <button type="submit" class="botao-escuro">
+            Sim, excluir cliente
+        </button>
+    </form>
+
+    <a href="{% url 'gerenciar_clientes' %}" class="botao-escuro">
+        Cancelar
+    </a>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Cliente</title>
+    <link rel="stylesheet" href="{% static 'acervo/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Cadastrar Cliente</h1>
+    <p>Adicione um novo cliente à biblioteca</p>
+</header>
+
+<main>
+    <form method="POST" class="form-cadastro">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+
+        <button type="submit" class="botao">
+            Salvar cliente
+        </button>
+    </form>
+
+    <a href="{% url 'listar_clientes' %}" class="botao voltar">
+        Voltar para os clientes
+    </a>
+</main>
+
+</body>
+</html>
