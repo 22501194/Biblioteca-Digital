@@ -103,7 +103,9 @@ USE_TZ = True
 
 
 # Arquivos estáticos
-STATIC_URL = 'static/'
+# Arquivos estáticos
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Configuração de e-mail
@@ -113,3 +115,8 @@ STATIC_URL = 'static/'
 
 # Segurança do cookie CSRF
 CSRF_COOKIE_HTTPONLY = True
+
+
+
+
+
