@@ -5,13 +5,17 @@ Configurações do projeto Biblioteca Digital.
 
 from pathlib import Path
 
+import os
+
 # Caminho principal do projeto
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Segurança
-SECRET_KEY = 'django-insecure-8^tl5-&()1(di-l)(8r%_46tsfg5)36*_a!$j=#yvnfn9#i#=i'
-
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-chave-apenas-para-desenvolvimento-local-2026'
+)
 DEBUG = False
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'alicesa.pythonanywhere.com']
@@ -116,6 +120,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Segurança do cookie CSRF
 CSRF_COOKIE_HTTPONLY = True
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://alicesa.pythonanywhere.com'
+]
 
 
 
