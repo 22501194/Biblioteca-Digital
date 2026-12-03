@@ -8,6 +8,7 @@ A Biblioteca Digital é um sistema web desenvolvido em Django e Python para auxi
 
 - Cadastro, edição, exclusão e consulta de livros.
 - Pesquisa de livros por título ou autor.
+- Paginação da lista de livros, exibindo até 10 livros por página.
 - Cadastro e gerenciamento de clientes.
 - Registro de empréstimos e devoluções.
 - Controle automático da quantidade de exemplares disponíveis.
@@ -57,7 +58,7 @@ A Biblioteca Digital é um sistema web desenvolvido em Django e Python para auxi
 6. Inicie o servidor:
 
    ```bash
-   py manage.py runserver
+   py manage.py runserver --insecure
    ```
 
 7. Acesse o sistema pelo navegador em `http://127.0.0.1:8000/`.
@@ -78,6 +79,14 @@ A aplicação possui uma API REST para gerenciamento de livros.
 ## API externa
 
 O projeto utiliza a Open Library API para pesquisar livros por título e apresentar informações como nome, autor e ano de publicação. Os resultados podem ser utilizados para preencher o cadastro de livros.
+
+
+## Testes e segurança
+
+- Testes automatizados realizados com Django.
+- Análise estática de código realizada com Bandit.
+- Verificação de segurança da aplicação realizada com OWASP ZAP.
+
 
 ## Desenvolvedor
 
