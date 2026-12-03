@@ -43,6 +43,11 @@ A Biblioteca Digital é um sistema web desenvolvido em Django e Python para auxi
 
 3. Crie e ative um ambiente virtual.
 
+   ```bash
+   py -m venv .venv
+   .venv\Scripts\activate
+
+   
 4. Instale as dependências:
 
    ```bash
