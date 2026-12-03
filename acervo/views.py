@@ -324,10 +324,9 @@ def api_cadastrar_livro(request):
 
     return Response(serializer.errors, status=400)
 # Pesquisa livros na API externa Open Library
+# Pesquisa livros na API externa Open Library
 def pesquisar_open_library(request):
-
     termo = request.GET.get('q', '')
-
     resultados = []
     erro = ''
 
@@ -344,7 +343,17 @@ def pesquisar_open_library(request):
             resposta.raise_for_status()
 
             dados = resposta.json()
-            resultados = dados.get('docs', [])[:10]
+
+            if not isinstance(dados, dict) or not isinstance(dados.get('docs'), list):
+                raise ValueError('Formato de resposta inválido.')
+
+            resultados = dados['docs'][:10]
+
+        except requests.exceptions.HTTPError as e:
+            if e.response is not None and e.response.status_code == 429:
+                erro = 'Limite de pesquisas atingido. Tente novamente mais tarde.'
+            else:
+                erro = 'Não foi possível consultar a Open Library. Tente novamente.'
 
         except requests.exceptions.RequestException:
             erro = 'Não foi possível conectar à Open Library. Tente novamente.'
