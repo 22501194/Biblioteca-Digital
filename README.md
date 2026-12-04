@@ -78,6 +78,14 @@ https://alicesa.pythonanywhere.com/
 
 A aplicação possui uma API REST para gerenciamento de livros.
 
+
+## Como executar os testes
+
+Para executar os testes automatizados do sistema, utilize o comando:
+
+```bash
+py manage.py test acervo
+
 | Método | Rota | Função |
 |---|---|---|
 | GET | `/api/livros/` | Listar livros |
@@ -109,4 +117,4 @@ Projeto acadêmico individual desenvolvido como atividade da disciplina de Desen
 
 ## Status do projeto
 
-Em desenvolvimento.
+Projeto acadêmico desenvolvido e publicado para avaliação da disciplina de Desenvolvimento Web.
